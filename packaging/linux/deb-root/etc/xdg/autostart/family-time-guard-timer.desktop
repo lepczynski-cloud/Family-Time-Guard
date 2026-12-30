@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Family Time Guard Timer
+Comment=Shows the remaining computer time
+Exec=/usr/lib/family-time-guard/timer-linux-wrapper.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

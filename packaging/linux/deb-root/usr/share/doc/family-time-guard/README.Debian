@@ -1,0 +1,20 @@
+Family Time Guard 1.3 dla Debian, Ubuntu, Linux Mint i Zorin OS
+
+Panel lokalny:
+  https://127.0.0.1:8443/login
+
+Panel z innego urządzenia w tej samej sieci:
+  https://ADRES-IP-KOMPUTERA-DZIECKA:8443/login
+
+Domyślne dane nowej instalacji:
+  login: admin
+  hasło: admin
+
+Pakiet wybiera pierwsze zwykłe konto jako konto dziecka. Można je później
+zmienić w panelu WWW. Po instalacji lub zmianie konta należy wylogować i
+zalogować dziecko albo uruchomić komputer ponownie, aby pojawił się licznik.
+
+Aktualizacja nowszym pakietem .deb zachowuje konfigurację i historię w:
+  /var/lib/family-time-guard
+
+Zwykłe usunięcie pakietu zachowuje dane. Purge usuwa również dane.

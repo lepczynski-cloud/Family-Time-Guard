@@ -1,0 +1,11 @@
+Package: family-time-guard
+Version: 1.3.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-tk, openssl, systemd, xdg-utils
+Maintainer: Family Time Guard
+Description: Local screen-time limit and parent web panel
+ Counts only the active, unlocked child session, displays a remaining-time
+ window, locks the session when the limit expires, and provides a password-
+ protected HTTPS panel on the local network. No cloud service is used.

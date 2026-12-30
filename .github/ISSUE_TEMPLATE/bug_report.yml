@@ -1,0 +1,44 @@
+name: Bug report
+about: Report a reproducible problem
+body:
+  - type: markdown
+    attributes:
+      value: Do not include passwords, certificates, private IP addresses, or personal data.
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Debian
+        - Ubuntu
+        - Linux Mint
+        - Zorin OS
+        - Other Linux
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Family Time Guard version
+      placeholder: 1.3.0
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant sanitized logs
+      description: Remove usernames, addresses, and any sensitive values before pasting.

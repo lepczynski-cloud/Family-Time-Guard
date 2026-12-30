@@ -1,0 +1,22 @@
+name: Feature request
+about: Suggest an improvement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Problem or need
+      description: Describe the practical problem first.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Linux
+        - Both

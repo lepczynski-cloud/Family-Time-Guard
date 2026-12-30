@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+DATA=/var/lib/family-time-guard
+mkdir -p "$DATA"
+chmod 0700 "$DATA"
+
+find_child_user() {
+  if [ -n "${PKEXEC_UID:-}" ]; then
+    getent passwd "$PKEXEC_UID" | cut -d: -f1 | head -n1
+    return
+  fi
+  if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != "root" ]; then
+    printf '%s\n' "$SUDO_USER"
+    return
+  fi
+  awk -F: '$3 >= 1000 && $3 < 60000 && $7 !~ /(nologin|false)$/ {print $1; exit}' /etc/passwd
+}
+
+if [ ! -f "$DATA/config.json" ]; then
+  CHILD="$(find_child_user || true)"
+  [ -n "$CHILD" ] || CHILD="child"
+  CHILD_USER="$CHILD" FTG_CONFIG="$DATA/config.json" /usr/bin/python3 - <<'PY'
+import base64, hashlib, json, os, secrets
+password = 'admin'
+salt = secrets.token_bytes(16)
+key = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 400000)
+config = {
+    'child_username': os.environ['CHILD_USER'],
+    'admin_username': 'admin',
+    'port': 8443,
+    'admin_password': {
+        'salt_b64': base64.b64encode(salt).decode(),
+        'hash_b64': base64.b64encode(key).decode(),
+        'iterations': 400000,
+    },
+}
+with open(os.environ['FTG_CONFIG'], 'w', encoding='utf-8') as handle:
+    json.dump(config, handle, ensure_ascii=False, indent=2)
+PY
+fi
+
+if [ ! -f "$DATA/https-cert.pem" ] || [ ! -f "$DATA/https-key.pem" ]; then
+  openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 1825 \
+    -keyout "$DATA/https-key.pem" -out "$DATA/https-cert.pem" \
+    -subj '/CN=Family Time Guard local' \
+    -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' >/dev/null 2>&1
+fi
+chmod 0600 "$DATA/config.json" "$DATA/https-cert.pem" "$DATA/https-key.pem"
+chown -R root:root "$DATA"
+systemctl daemon-reload >/dev/null 2>&1 || true
+systemctl enable family-time-guard.service >/dev/null 2>&1 || true
+systemctl restart family-time-guard.service >/dev/null 2>&1 || true
+exit 0

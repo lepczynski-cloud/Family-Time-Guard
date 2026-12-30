@@ -1,0 +1,20 @@
+[Unit]
+Description=Family Time Guard screen-time service
+After=network.target systemd-logind.service
+Wants=network.target systemd-logind.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/lib/family-time-guard/main.py --agent
+Restart=always
+RestartSec=3
+User=root
+Group=root
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/family-time-guard
+
+[Install]
+WantedBy=multi-user.target

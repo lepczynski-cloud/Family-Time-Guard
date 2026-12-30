@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Family Time Guard Panel
+Comment=Open the administrator web panel
+Exec=family-time-guard-panel
+Icon=preferences-system-time
+Terminal=false
+Categories=Settings;System;
