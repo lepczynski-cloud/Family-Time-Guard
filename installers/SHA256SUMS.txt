@@ -1,2 +1,2 @@
-91eb9aaf42edc39900adebcc91c629d5b760d6123fbc586d764f4aaae45b7436  FamilyTimeGuard_Setup_v1.3.exe
-a89ee7078a9ed5d2a55813b0e6fa3c4a62b7536bd325ae79c8d3692928ffb650  family-time-guard_1.3.0_all.deb
+38df0728b5ae6b469aa4e93c5570030fa7961594fcc5662c799651903f93edc2  FamilyTimeGuard_Setup_v1.3.1.exe
+82c9bde0a6e660ef79fa86748045d94a8008c35636429313859d1d2c475e942e  family-time-guard_1.3.1_all.deb

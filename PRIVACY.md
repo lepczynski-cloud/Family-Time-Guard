@@ -4,7 +4,7 @@
 
 Family Time Guard is local-first. The application does not require a cloud account and does not send telemetry to the project author.
 
-Version 1.3.0 stores locally:
+Version 1.3.1 stores locally:
 
 - the configured child account name,
 - the administrator username,
@@ -26,7 +26,7 @@ It does not intentionally collect:
 - screenshots or camera images,
 - document contents,
 - messages,
-- application usage lists in version 1.3.0,
+- application usage lists in version 1.3.1,
 - advertising identifiers,
 - location data.
 
@@ -48,7 +48,7 @@ The parent is responsible for protecting backups and exported CSV files. The HTT
 
 Family Time Guard działa lokalnie. Program nie wymaga konta w chmurze i nie wysyła telemetrii do autora projektu.
 
-Wersja 1.3.0 zapisuje lokalnie:
+Wersja 1.3.1 zapisuje lokalnie:
 
 - nazwę konta dziecka,
 - login administratora,
@@ -70,7 +70,7 @@ Program nie zapisuje celowo:
 - zrzutów ekranu ani obrazu z kamery,
 - treści dokumentów,
 - wiadomości,
-- listy używanych aplikacji w wersji 1.3.0,
+- listy używanych aplikacji w wersji 1.3.1,
 - identyfikatorów reklamowych,
 - lokalizacji.
 

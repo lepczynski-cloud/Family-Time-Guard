@@ -50,7 +50,7 @@ The script:
 Expected output:
 
 ```text
-dist/FamilyTimeGuard_Setup_v1.3.exe
+dist/FamilyTimeGuard_Setup_v1.3.1.exe
 ```
 
 On Linux or macOS with Go and `zip`, the same Windows binaries can be cross-compiled with:
@@ -79,7 +79,7 @@ The script creates a staging directory under `build/`, copies `src/app`, adds me
 Expected output:
 
 ```text
-dist/family-time-guard_1.3.0_all.deb
+dist/family-time-guard_1.3.1_all.deb
 ```
 
 ## Changing the version

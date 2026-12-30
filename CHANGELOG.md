@@ -2,6 +2,21 @@
 
 All notable changes to Family Time Guard are documented here.
 
+## 1.3.1 - 2026-12-30
+
+### Fixed
+
+- Fixed the Windows service host exiting before startup because the service-main callback did not satisfy the `syscall.NewCallback` return-value contract.
+- Added compile-time callback signature checks to prevent the same regression.
+- Added a Windows host self-test that runs before service registration during installation or update.
+- Service logging now starts before service-control registration, so early startup failures are written to `service.log`.
+- Installer errors and diagnostics now include the service configuration, process state, and recent service and agent logs.
+
+### Changed
+
+- Windows service registration is explicitly configured as an automatic LocalSystem own-process service.
+- The installer waits longer for the local HTTPS health check after updating an existing installation.
+
 ## 1.3.0 - 2026-12-30
 
 ### Added

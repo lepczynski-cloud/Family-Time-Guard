@@ -5,6 +5,7 @@ package main
 import (
 	"crypto/tls"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -23,7 +24,7 @@ import (
 )
 
 const (
-	appVersion  = "1.3.0"
+	appVersion  = "1.3.1"
 	serviceName = "FamilyTimeGuard"
 
 	serviceWin32OwnProcess = 0x00000010
@@ -258,44 +259,73 @@ func reportServiceStatus(state, accepted, exitCode, checkpoint, waitHint uint32)
 	procSetServiceStatus.Call(serviceHandle, uintptr(unsafe.Pointer(&status)))
 }
 
-func serviceHandler(control, eventType uint32, eventData, context uintptr) uintptr {
-	switch control {
+type serviceMainCallback func(uintptr, uintptr) uintptr
+type serviceHandlerCallback func(uintptr, uintptr, uintptr, uintptr) uintptr
+
+// Compile-time checks are intentional. syscall.NewCallback requires exactly one
+// uintptr-sized result. A previous void serviceMain callback compiled on Linux
+// but panicked immediately when the Windows service process started.
+var _ serviceMainCallback = serviceMain
+var _ serviceHandlerCallback = serviceHandler
+
+func serviceHandler(control, eventType, eventData, context uintptr) uintptr {
+	switch uint32(control) {
 	case serviceControlStop, serviceControlShutdown:
 		reportServiceStatus(serviceStopPending, 0, 0, 1, 15000)
 		serviceStopOnce.Do(func() { close(serviceStopCh) })
-		return 0
-	default:
-		return 0
 	}
+	return 0
 }
 
-func serviceMain(argc uint32, argv uintptr) {
+func serviceMain(argc, argv uintptr) uintptr {
+	configureServiceLog()
 	handlerCB := syscall.NewCallback(serviceHandler)
-	handle, _, _ := procRegisterServiceHandlerEx.Call(
+	handle, _, handlerErr := procRegisterServiceHandlerEx.Call(
 		uintptr(unsafe.Pointer(wide(serviceName))), handlerCB, 0,
 	)
 	serviceHandle = handle
 	if serviceHandle == 0 {
-		return
+		log.Printf("RegisterServiceCtrlHandlerExW failed: %v", handlerErr)
+		return 0
 	}
 	reportServiceStatus(serviceStartPending, 0, 0, 1, 10000)
-	configureServiceLog()
 	log.Printf("service %s starting, host version %s", serviceName, appVersion)
 	reportServiceStatus(serviceRunning, serviceAcceptStop|serviceAcceptShutdown, 0, 0, 0)
 	superviseAgent(serviceStopCh)
 	reportServiceStatus(serviceStopped, 0, 0, 0, 0)
+	return 0
 }
 
-func runAsService() error {
+func runAsService() (err error) {
+	defer func() {
+		if recovered := recover(); recovered != nil {
+			err = fmt.Errorf("service callback initialization failed: %v", recovered)
+		}
+	}()
 	serviceCB := syscall.NewCallback(serviceMain)
 	name := wide(serviceName)
 	table := []serviceTableEntry{
 		{serviceName: name, serviceProc: serviceCB},
 		{serviceName: nil, serviceProc: 0},
 	}
-	ret, _, err := procStartServiceCtrlDispatcher.Call(uintptr(unsafe.Pointer(&table[0])))
+	ret, _, callErr := procStartServiceCtrlDispatcher.Call(uintptr(unsafe.Pointer(&table[0])))
 	if ret == 0 {
-		return err
+		return callErr
+	}
+	return nil
+}
+
+func serviceCallbackSelfTest() (err error) {
+	defer func() {
+		if recovered := recover(); recovered != nil {
+			err = fmt.Errorf("Windows callback self-test failed: %v", recovered)
+		}
+	}()
+	if syscall.NewCallback(serviceMain) == 0 {
+		return errors.New("service main callback pointer is zero")
+	}
+	if syscall.NewCallback(serviceHandler) == 0 {
+		return errors.New("service handler callback pointer is zero")
 	}
 	return nil
 }
@@ -692,8 +722,9 @@ func main() {
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
 		case "--service":
+			configureServiceLog()
+			log.Printf("service process launched, host version %s", appVersion)
 			if err := runAsService(); err != nil {
-				configureServiceLog()
 				log.Printf("service dispatcher failed: %v", err)
 			}
 			return
@@ -703,6 +734,13 @@ func main() {
 			ret, _, _ := procLockWorkStation.Call()
 			if ret == 0 {
 				os.Exit(1)
+			}
+			return
+		case "--self-test-service":
+			if err := serviceCallbackSelfTest(); err != nil {
+				configureServiceLog()
+				log.Printf("%v", err)
+				os.Exit(2)
 			}
 			return
 		case "--version":

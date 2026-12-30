@@ -13,6 +13,12 @@ https://127.0.0.1:8443/login
 4. Uruchom instalator jako administrator i kliknij `Sprawdź działanie`.
 5. Gdy problem pozostaje, użyj `Zainstaluj / Aktualizuj`, aby naprawić pliki, usługę i certyfikat.
 
+## Po aktualizacji 1.3.0 usługa Windows pozostaje zatrzymana
+
+Wersja 1.3.0 zawierała błąd startu hosta usługi Windows. Typowe objawy to stan usługi `STOPPED`, odmowa połączenia na porcie 8443 i brak pliku `service.log`.
+
+Uruchom `FamilyTimeGuard_Setup_v1.3.1.exe` jako administrator i kliknij `Zainstaluj / Aktualizuj`. Nie odinstalowuj wcześniej programu. Naprawa zachowuje konfigurację, limity i historię, zastępuje host usługi, sprawdza jego callback Windows przed rejestracją i ponownie uruchamia usługę.
+
 ## Panel działa lokalnie, ale nie działa z telefonu
 
 1. Sprawdź adres IPv4 komputera dziecka.
@@ -33,7 +39,7 @@ Ustaw rezerwację DHCP w routerze dla komputera dziecka. Nie ustawiaj ręcznie l
 
 ## Błąd `Forbidden origin`
 
-Zaktualizuj program do wersji 1.3. Wersje sprzed poprawki mogły odrzucać prawidłowe logowanie. Otwórz panel bezpośrednio pod właściwym adresem i nie loguj się z zapisanej lokalnej kopii strony.
+Zaktualizuj program do wersji 1.3.1. Wersje sprzed poprawki mogły odrzucać prawidłowe logowanie. Otwórz panel bezpośrednio pod właściwym adresem i nie loguj się z zapisanej lokalnej kopii strony.
 
 ## Licznik nie pojawia się po zalogowaniu Windows
 
@@ -51,7 +57,7 @@ Brak dodatkowego pliku błędu nie oznacza awarii. Taki plik może być tworzony
 
 ## Program czasem się zawiesza
 
-Wersja 1.3 używa usługi Windows skonfigurowanej do automatycznego restartu. Zaktualizuj starszą instalację do 1.3 i uruchom komputer ponownie.
+Wersja 1.3.1 używa usługi Windows skonfigurowanej do automatycznego restartu. Zaktualizuj starszą instalację do 1.3.1 i uruchom komputer ponownie.
 
 Gdy problem nadal występuje:
 

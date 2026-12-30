@@ -50,7 +50,7 @@ Skrypt:
 Oczekiwany plik:
 
 ```text
-dist/FamilyTimeGuard_Setup_v1.3.exe
+dist/FamilyTimeGuard_Setup_v1.3.1.exe
 ```
 
 Na Linux lub macOS z Go i narzędziem `zip` można zbudować te same pliki Windows przez kompilację krzyżową:
@@ -79,7 +79,7 @@ Skrypt tworzy katalog roboczy w `build/`, kopiuje kod z `src/app`, dodaje metada
 Oczekiwany plik:
 
 ```text
-dist/family-time-guard_1.3.0_all.deb
+dist/family-time-guard_1.3.1_all.deb
 ```
 
 ## Zmiana wersji

@@ -40,6 +40,12 @@ try {
     New-Item $PayloadStage -ItemType Directory -Force | Out-Null
     Copy-Item $HostExe (Join-Path $PayloadStage "FamilyTimeGuardHost.exe") -Force
     Copy-Item (Join-Path $Root "src\app") (Join-Path $PayloadStage "app") -Recurse -Force
+    Get-ChildItem (Join-Path $PayloadStage "app") -Directory -Recurse -Force |
+        Where-Object { $_.Name -eq "__pycache__" } |
+        Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+    Get-ChildItem (Join-Path $PayloadStage "app") -File -Recurse -Force |
+        Where-Object { $_.Extension -in @(".pyc", ".pyo") } |
+        Remove-Item -Force -ErrorAction SilentlyContinue
 
     Remove-Item $PayloadZip -Force -ErrorAction SilentlyContinue
     Compress-Archive -Path (Join-Path $Build "payload\FamilyTimeGuard") -DestinationPath $PayloadZip -CompressionLevel Optimal

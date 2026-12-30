@@ -41,7 +41,7 @@ import (
 var payload []byte
 
 const (
-	version = "1.3.0"
+	version = "1.3.1"
 
 	pythonURL    = "https://www.python.org/ftp/python/3.13.16/python-3.13.16-embed-amd64.zip"
 	pythonSHA256 = "97dae5274cc54867065e8d5a3226e48c35017ed332a0fdb0e27d5b5821961297"
@@ -828,6 +828,15 @@ func stopOldComponents() {
 	_, _ = runHidden("reg.exe", "delete", `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run`, "/v", "FamilyTimeGuardTray", "/f")
 }
 
+func testWindowsHost() error {
+	host := filepath.Join(installDir(), "FamilyTimeGuardHost.exe")
+	output, err := runHidden(host, "--self-test-service")
+	if err != nil {
+		return fmt.Errorf("test startowy hosta Windows nie powiódł się: %w: %s", err, strings.TrimSpace(string(output)))
+	}
+	return nil
+}
+
 func installService() error {
 	host := filepath.Join(installDir(), "FamilyTimeGuardHost.exe")
 	binaryPath := fmt.Sprintf("\"%s\" --service", host)
@@ -835,9 +844,25 @@ func installService() error {
 	var output []byte
 	var err error
 	if queryErr == nil {
-		output, err = runHidden("sc.exe", "config", "FamilyTimeGuard", "binPath=", binaryPath, "start=", "auto", "DisplayName=", "Family Time Guard")
+		output, err = runHidden(
+			"sc.exe", "config", "FamilyTimeGuard",
+			"binPath=", binaryPath,
+			"type=", "own",
+			"start=", "auto",
+			"error=", "normal",
+			"obj=", "LocalSystem",
+			"DisplayName=", "Family Time Guard",
+		)
 	} else {
-		output, err = runHidden("sc.exe", "create", "FamilyTimeGuard", "binPath=", binaryPath, "start=", "auto", "DisplayName=", "Family Time Guard")
+		output, err = runHidden(
+			"sc.exe", "create", "FamilyTimeGuard",
+			"binPath=", binaryPath,
+			"type=", "own",
+			"start=", "auto",
+			"error=", "normal",
+			"obj=", "LocalSystem",
+			"DisplayName=", "Family Time Guard",
+		)
 	}
 	if err != nil {
 		return fmt.Errorf("rejestracja usługi: %w: %s", err, string(output))
@@ -905,6 +930,19 @@ func installManager() error {
 	return nil
 }
 
+func serviceDiagnostics() string {
+	query, _ := runHidden("sc.exe", "queryex", "FamilyTimeGuard")
+	config, _ := runHidden("sc.exe", "qc", "FamilyTimeGuard")
+	serviceLog := readLast(filepath.Join(dataDir(), "service.log"), 5000)
+	agentLog := readLast(filepath.Join(dataDir(), "agent.log"), 2500)
+	return strings.TrimSpace(
+		"Stan usługi:\r\n" + string(query) +
+			"\r\nKonfiguracja usługi:\r\n" + string(config) +
+			"\r\nservice.log:\r\n" + serviceLog +
+			"\r\nagent.log:\r\n" + agentLog,
+	)
+}
+
 func installOrUpdate(child, admin, password string) error {
 	setStatus("Przygotowanie aktualizacji i zatrzymywanie wcześniejszej wersji...")
 	stopOldComponents()
@@ -930,6 +968,11 @@ func installOrUpdate(child, admin, password string) error {
 		return fmt.Errorf("kopiowanie hosta Windows: %w", err)
 	}
 
+	setStatus("Sprawdzanie hosta usługi Windows...")
+	if err := testWindowsHost(); err != nil {
+		return err
+	}
+
 	if err := downloadPythonRuntime(filepath.Join(installDir(), "runtime")); err != nil {
 		return err
 	}
@@ -952,9 +995,10 @@ func installOrUpdate(child, admin, password string) error {
 	if err := installManager(); err != nil {
 		return err
 	}
+	setStatus("Uruchamianie usługi i sprawdzanie lokalnego panelu HTTPS...")
 	startOutput, startErr := runHidden("sc.exe", "start", "FamilyTimeGuard")
 	var lastErr error
-	for attempt := 0; attempt < 30; attempt++ {
+	for attempt := 0; attempt < 45; attempt++ {
 		if err := testLocalHTTPS(); err == nil {
 			return nil
 		} else {
@@ -962,10 +1006,17 @@ func installOrUpdate(child, admin, password string) error {
 		}
 		time.Sleep(time.Second)
 	}
+	details := serviceDiagnostics()
 	if startErr != nil {
-		return fmt.Errorf("usługa nie wystartowała (%v: %s); panel nie odpowiedział: %v", startErr, strings.TrimSpace(string(startOutput)), lastErr)
+		return fmt.Errorf(
+			"usługa nie wystartowała (%v: %s); panel nie odpowiedział: %v\r\n\r\n%s",
+			startErr,
+			strings.TrimSpace(string(startOutput)),
+			lastErr,
+			details,
+		)
 	}
-	return fmt.Errorf("usługa została uruchomiona, ale panel nie odpowiedział: %v", lastErr)
+	return fmt.Errorf("usługa została uruchomiona, ale panel nie odpowiedział: %v\r\n\r\n%s", lastErr, details)
 }
 
 func updateCredentials(child, admin, password string) error {
@@ -1055,8 +1106,15 @@ func diagnose() string {
 	builder.WriteString("Family Time Guard " + version + " - diagnostyka\r\n")
 	builder.WriteString(time.Now().Format("2006-01-02 15:04:05") + "\r\n")
 	builder.WriteString(lanURLs() + "\r\n\r\n")
-	service, _ := runHidden("sc.exe", "query", "FamilyTimeGuard")
+	service, _ := runHidden("sc.exe", "queryex", "FamilyTimeGuard")
+	serviceConfig, _ := runHidden("sc.exe", "qc", "FamilyTimeGuard")
 	builder.WriteString("Usługa Windows:\r\n" + string(service) + "\r\n")
+	builder.WriteString("Konfiguracja usługi:\r\n" + string(serviceConfig) + "\r\n")
+	if err := testWindowsHost(); err != nil {
+		builder.WriteString("Test hosta Windows: BŁĄD: " + err.Error() + "\r\n")
+	} else {
+		builder.WriteString("Test hosta Windows: OK\r\n")
+	}
 	if err := testLocalHTTPS(); err != nil {
 		builder.WriteString("Panel HTTPS / health: BŁĄD: " + err.Error() + "\r\n")
 	} else {

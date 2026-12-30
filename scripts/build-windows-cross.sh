@@ -35,6 +35,8 @@ mkdir -p "$BUILD/payload/FamilyTimeGuard" "$DIST"
 
 cp "$BUILD/FamilyTimeGuardHost.exe" "$BUILD/payload/FamilyTimeGuard/"
 cp -a "$ROOT/src/app" "$BUILD/payload/FamilyTimeGuard/app"
+find "$BUILD/payload/FamilyTimeGuard/app" -type d -name '__pycache__' -prune -exec rm -rf {} +
+find "$BUILD/payload/FamilyTimeGuard/app" -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
 
 (
   cd "$BUILD/payload"

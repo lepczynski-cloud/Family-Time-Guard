@@ -63,7 +63,7 @@ class WebTests(unittest.TestCase):
             assets_dir=APP / "assets",
             cert_path=cert,
             shutdown_callback=lambda: True,
-            version="1.3.0-test",
+            version="1.3.1-test",
         )
         self.server = ReusableThreadingHTTPServer(("127.0.0.1", 0), make_handler(ctx))
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)

@@ -26,7 +26,7 @@ Konto dziecka nie powinno mieć uprawnień administratora. Administrator Windows
 
 ### Nowa instalacja
 
-1. Pobierz `installers/FamilyTimeGuard_Setup_v1.3.exe`.
+1. Pobierz `installers/FamilyTimeGuard_Setup_v1.3.1.exe`.
 2. Kliknij plik prawym przyciskiem i wybierz uruchomienie jako administrator.
 3. W polu konta dziecka wpisz dokładną nazwę konta Windows.
 4. Ustaw login administratora panelu.
@@ -56,7 +56,7 @@ C:\ProgramData\FamilyTimeGuard
 
 Nie odinstalowuj starej wersji przed aktualizacją.
 
-1. Uruchom `FamilyTimeGuard_Setup_v1.3.exe` jako administrator.
+1. Uruchom `FamilyTimeGuard_Setup_v1.3.1.exe` jako administrator.
 2. Instalator powinien rozpoznać wcześniejszą konfigurację.
 3. Sprawdź konto dziecka i login administratora.
 4. Pozostaw pola nowego hasła puste, aby zachować obecne hasło.
@@ -88,7 +88,7 @@ Pakiet nie jest przeznaczony dla Fedora, openSUSE, Arch ani innych systemów bez
 
 ### Instalacja graficzna
 
-1. Skopiuj `installers/family-time-guard_1.3.0_all.deb` na komputer dziecka.
+1. Skopiuj `installers/family-time-guard_1.3.1_all.deb` na komputer dziecka.
 2. Kliknij plik dwukrotnie.
 3. Otwórz go w menedżerze oprogramowania.
 4. Kliknij Instaluj.

@@ -1,214 +1,170 @@
 # Family Time Guard
 
-[English](README.md) | [Polski](README_PL.md)
+[English](README.md) | **Polski**
 
-Family Time Guard to lokalny program do ograniczania czasu korzystania z komputera przez dziecko. Obsługuje Windows 10/11 oraz wybrane dystrybucje Linux oparte na Debianie. Małe okno pokazuje dziecku pozostały czas, a zabezpieczony hasłem panel HTTPS pozwala rodzicowi zarządzać limitem z telefonu lub innego komputera w tej samej sieci domowej.
+<p align="center">
+  <img src="docs/images/overview.png" alt="Licznik dziecka i panel rodzica Family Time Guard" width="100%">
+</p>
+
+Family Time Guard to lokalny program ograniczający czas korzystania z komputera przez dziecko na Windows oraz wybranych systemach Linux opartych na Debianie. Dziecko widzi małe okno z odliczaniem, a rodzic zarządza dziennym limitem przez zabezpieczony hasłem panel w sieci domowej.
 
 Program nie wymaga konta w chmurze, abonamentu ani zewnętrznego serwera. Nie śledzi historii przeglądania, nie zapisuje klawiszy i nie wykonuje zrzutów ekranu.
 
 ## Najważniejsze możliwości
 
-- Naliczanie czasu tylko wtedy, gdy wskazane konto dziecka ma aktywną i odblokowaną sesję.
+- Naliczanie czasu tylko wtedy, gdy wskazane konto dziecka jest zalogowane, aktywne i odblokowane.
 - Zatrzymanie licznika po zablokowaniu ekranu, wylogowaniu, uśpieniu, hibernacji lub wyłączeniu komputera.
-- Okno z pozostałym czasem, które można zminimalizować, ale które nie steruje samym limitem.
+- Okno z pozostałym czasem, które można zminimalizować, ale którego nie można normalnie zamknąć.
 - Ostrzeżenia 15, 5 i 1 minutę przed końcem czasu.
-- Zablokowanie sesji po wykorzystaniu dziennego limitu.
-- Zmiana limitu, dodawanie czasu, blokowanie, zdjęcie ręcznej blokady i zdalne wyłączenie przez lokalny panel administratora.
-- Historia dzienna i eksport danych do CSV.
-- Automatyczny start razem z systemem.
-- Automatyczne ponowne uruchamianie agenta Windows po awarii lub zawieszeniu.
+- Zablokowanie sesji po wykorzystaniu limitu.
+- Zmiana limitu, dodawanie czasu, blokowanie, zdjęcie ręcznej blokady i zdalne wyłączenie komputera przez panel rodzica.
+- Lokalna historia dzienna oraz eksport do CSV.
+- Automatyczny start razem z Windows lub Linux.
 - Brak przycisku pozwalającego dziecku prosić o dodatkowy czas.
-- Możliwość użycia prostego hasła lub PIN-u. Program nie wymusza złożonych zasad hasła.
+- Możliwość użycia prostego hasła lub PIN-u bez wymuszania złożonych zasad.
+
+## Wygląd programu
+
+### Licznik na komputerze dziecka
+
+<p align="center">
+  <img src="docs/images/child-timer.png" alt="Okno licznika Family Time Guard" width="760">
+</p>
+
+Okno dziecka pokazuje tylko pozostały czas i ostrzeżenia. Nie pozwala zmieniać limitu ani dodawać czasu.
+
+### Panel rodzica
+
+<p align="center">
+  <img src="docs/images/admin-dashboard.png" alt="Panel rodzica Family Time Guard" width="100%">
+</p>
+
+Panel można otworzyć na komputerze dziecka, telefonie lub innym komputerze w tej samej sieci lokalnej. Grafika używa przykładowych danych. Wygląd ramki okna może się nieco różnić zależnie od systemu i motywu.
 
 ## Pliki instalacyjne
 
 Gotowe pakiety znajdują się w katalogu [`installers/`](installers/):
 
-- `FamilyTimeGuard_Setup_v1.3.exe` dla 64-bitowego Windows 10 i Windows 11
-- `family-time-guard_1.3.0_all.deb` dla Debian, Ubuntu, Linux Mint, Zorin OS i zgodnych systemów
+- `FamilyTimeGuard_Setup_v1.3.1.exe` dla 64-bitowego Windows 10 i Windows 11
+- `family-time-guard_1.3.1_all.deb` dla Debian, Ubuntu, Linux Mint, Zorin OS i zgodnych systemów
 - `SHA256SUMS.txt` do sprawdzenia integralności plików
 
-Do zwykłego używania programu wystarczy właściwy instalator. Nie trzeba samodzielnie budować aplikacji ze źródeł.
+Do zwykłego korzystania z programu wystarczy właściwy instalator. Nie trzeba samodzielnie budować aplikacji ze źródeł.
 
-## Szybka instalacja na Windows
+## Szybki start
+
+### Windows 10 lub Windows 11
 
 1. Zaloguj się na konto administratora na komputerze dziecka.
-2. Uruchom `FamilyTimeGuard_Setup_v1.3.exe`.
+2. Uruchom `installers/FamilyTimeGuard_Setup_v1.3.1.exe`.
 3. Sprawdź dokładną nazwę konta Windows dziecka.
-4. Ustaw login i hasło do panelu. Nowa instalacja domyślnie używa `admin` / `admin`.
+4. Ustaw login i hasło do panelu albo zachowaj wartości domyślne nowej instalacji.
 5. Kliknij `Zainstaluj / Aktualizuj`.
 6. Uruchom komputer ponownie i zaloguj konto dziecka.
-7. Otwórz panel na komputerze dziecka:
+
+Instalator rejestruje program w **Ustawienia > Aplikacje > Zainstalowane aplikacje**, dlatego można go aktualizować, naprawiać i usuwać jak zwykły program Windows.
+
+### Linux oparty na Debianie
+
+1. Skopiuj `installers/family-time-guard_1.3.1_all.deb` na komputer dziecka.
+2. Otwórz plik w systemowym menedżerze oprogramowania.
+3. Wybierz instalację i podaj hasło administratora Linux.
+4. Uruchom komputer ponownie albo wyloguj i ponownie zaloguj konto dziecka.
+
+Pakiet jest przeznaczony dla systemów używających pakietów Debian i `systemd`, między innymi Debian, Ubuntu, Linux Mint i Zorin OS.
+
+## Otwieranie panelu
+
+Na komputerze dziecka:
 
 ```text
 https://127.0.0.1:8443/login
 ```
 
-Z telefonu lub innego komputera w tej samej sieci użyj:
+Z telefonu lub innego urządzenia w tej samej sieci domowej:
 
 ```text
 https://ADRES-IP-KOMPUTERA-DZIECKA:8443/login
 ```
 
-Przeglądarka pokaże ostrzeżenie o samopodpisanym certyfikacie. Jest to oczekiwane dla lokalnego panelu.
-
-Podczas pierwszej instalacji program pobiera prywatne środowisko Python z oficjalnego serwera Python. Instalator sprawdza pobrany plik i nie instaluje Pythona globalnie w systemie.
-
-Dokładna instrukcja: [Instrukcja użytkownika](docs/USER_GUIDE_PL.md)
-
-## Szybka instalacja na Linux
-
-Pakiet `.deb` jest przeznaczony dla systemów używających pakietów Debian i `systemd`, przede wszystkim Debian, Ubuntu, Linux Mint i Zorin OS.
-
-1. Skopiuj `family-time-guard_1.3.0_all.deb` na komputer dziecka.
-2. Kliknij plik dwukrotnie i otwórz go w menedżerze oprogramowania.
-3. Wybierz instalację i podaj hasło administratora Linux.
-4. Uruchom komputer ponownie albo wyloguj i ponownie zaloguj konto dziecka.
-5. Otwórz lokalny panel pod adresem pokazanym wyżej.
-
-Przy pierwszej instalacji pakiet wybiera pierwsze zwykłe konto Linux. Po zalogowaniu do panelu możesz zmienić monitorowane konto.
-
-Dokładna instrukcja: [Instrukcja użytkownika](docs/USER_GUIDE_PL.md)
-
-## Domyślne dane logowania
+Domyślne dane nowej instalacji:
 
 ```text
 Login: admin
 Hasło: admin
 ```
 
-Program celowo nie wymusza silnego hasła. Po instalacji warto zmienić domyślne hasło, szczególnie gdy inne osoby mają dostęp do sieci domowej. Nie wystawiaj portu 8443 bezpośrednio do Internetu przy prostym haśle.
+Przeglądarka pokaże ostrzeżenie o lokalnym, samopodpisanym certyfikacie. Po pierwszym logowaniu warto zmienić domyślne hasło, szczególnie gdy inne osoby mają dostęp do sieci domowej.
 
-## Co może zrobić dziecko
+Nie wystawiaj portu `8443` bezpośrednio do Internetu. Do dostępu spoza domu użyj prywatnego VPN albo tunelu z dodatkowym uwierzytelnianiem.
 
-Dziecko może:
-
-- sprawdzić pozostały czas,
-- zminimalizować okno licznika,
-- zablokować ekran,
-- wylogować się,
-- wyłączyć komputer.
-
-Dziecko nie może przez okno licznika:
-
-- dodać czasu,
-- zmienić dziennego limitu,
-- zdjąć blokady programu,
-- wysłać prośby o dodatkowy czas.
-
-Wszystkie zmiany czasu są dostępne wyłącznie po zalogowaniu do panelu administratora.
-
-## Aktualizacja wcześniejszej wersji Windows
-
-Nie odinstalowuj wcześniej wersji 1.0, 1.1 ani 1.2.
-
-1. Uruchom nowy instalator jako administrator.
-2. Sprawdź nazwę konta dziecka i login panelu.
-3. Pozostaw oba pola hasła puste, aby zachować obecne hasło.
-4. Kliknij `Zainstaluj / Aktualizuj`.
-
-Aktualizacja zachowuje konfigurację, dzienny limit, dodatkowy czas i historię. Zastępuje też starszy mechanizm autostartu usługą Windows używaną przez wersję 1.3.
-
-## Aktualizacja Linux
-
-Otwórz nowszy pakiet `.deb` w menedżerze oprogramowania i wybierz aktualizację albo instalację. Konfiguracja i historia w `/var/lib/family-time-guard` pozostaną zachowane.
-
-## Odinstalowanie
+## Aktualizacja
 
 ### Windows
 
-Otwórz:
+Uruchom nowszy instalator jako administrator i wybierz `Zainstaluj / Aktualizuj`. Nie odinstalowuj wcześniej wersji 1.0, 1.1, 1.2 ani 1.3.0. Pozostaw pola hasła puste, aby zachować obecne hasło panelu.
 
-```text
-Ustawienia Windows > Aplikacje > Zainstalowane aplikacje > Family Time Guard > Odinstaluj
-```
-
-Możesz również ponownie uruchomić instalator i kliknąć `Odinstaluj`. Program zapyta, czy usunąć także konfigurację i historię.
+Aktualizacja zachowuje konfigurację, limit, dodatkowy czas i historię.
+Wersja 1.3.1 naprawia również problem z uruchamianiem usługi Windows występujący w 1.3.0.
 
 ### Linux
 
-Usuń `Family Time Guard` w menedżerze oprogramowania. Zwykłe usunięcie zachowuje dane lokalne. Pełne usunięcie pakietu typu `purge` usuwa również `/var/lib/family-time-guard`.
+Otwórz nowszy pakiet `.deb` w menedżerze oprogramowania i wybierz aktualizację albo instalację. Konfiguracja i historia w `/var/lib/family-time-guard` zostaną zachowane.
 
-## Stały adres i dostęp spoza domu
+## Odinstalowanie
 
-Aby adres panelu w sieci domowej się nie zmieniał, ustaw w routerze rezerwację DHCP dla komputera dziecka.
+- **Windows:** Ustawienia > Aplikacje > Zainstalowane aplikacje > Family Time Guard > Odinstaluj
+- **Linux:** usuń Family Time Guard w menedżerze oprogramowania
 
-Program nie udostępnia panelu automatycznie w Internecie. Do dostępu spoza domu użyj prywatnego VPN albo tunelu z dodatkowym uwierzytelnianiem. Nie konfiguruj bezpośredniego przekierowania portu 8443 na routerze.
+Zwykłe usunięcie pakietu Linux zachowuje dane lokalne. Pełne usunięcie typu `purge` je kasuje. Deinstalator Windows pyta, czy usunąć również konfigurację i historię.
 
-## Jakie dane są zapisywane
+## Dokumentacja
 
-Family Time Guard zapisuje:
+| Temat | Polski | English |
+|---|---|---|
+| Pełna instrukcja | [Instrukcja użytkownika](docs/USER_GUIDE_PL.md) | [User guide](docs/USER_GUIDE.md) |
+| Rozwiązywanie problemów | [Diagnostyka](docs/TROUBLESHOOTING_PL.md) | [Troubleshooting](docs/TROUBLESHOOTING.md) |
+| Budowanie ze źródeł | [Budowanie](docs/BUILDING_PL.md) | [Build guide](docs/BUILDING.md) |
+| Architektura | English | [Architecture](docs/ARCHITECTURE.md) |
+| Prywatność | [Prywatność](PRIVACY.md#polski) | [Privacy](PRIVACY.md) |
+| Bezpieczeństwo | [Bezpieczeństwo](SECURITY.md#zasady-bezpieczeństwa) | [Security](SECURITY.md) |
 
-- dzienny limit,
-- dodatkowe minuty przyznane na bieżący dzień,
-- czas aktywnej i odblokowanej sesji,
-- stan ręcznej blokady,
-- historię dzienną,
-- zdarzenia administracyjne, na przykład logowanie, zmianę limitu i dodanie czasu.
+## Prywatność i zapisywane dane
 
-Program nie zapisuje odwiedzanych stron, klawiszy, zrzutów ekranu, treści dokumentów ani listy uruchomionych aplikacji w wersji 1.3.0.
+Family Time Guard zapisuje na komputerze dziecka limit, przyznane minuty, czas aktywnej i odblokowanej sesji, stan blokady, historię dzienną oraz zdarzenia administracyjne.
 
-Dane Windows:
+W wersji 1.3.1 program nie zapisuje odwiedzanych stron, klawiszy, zrzutów ekranu, treści dokumentów ani listy uruchomionych aplikacji.
 
-```text
-C:\ProgramData\FamilyTimeGuard
-```
-
-Dane Linux:
-
-```text
-/var/lib/family-time-guard
-```
-
-Więcej informacji znajduje się w [PRIVACY.md](PRIVACY.md).
-
-## Ważne ograniczenia
-
-- Panel działa tylko wtedy, gdy komputer dziecka jest włączony i połączony z siecią.
-- Zdalne zdjęcie blokady usuwa blokadę Family Time Guard, ale nie omija normalnego logowania do Windows lub Linux.
-- W Linux wykrywanie blokady zależy od prawidłowego raportowania sesji przez środowisko graficzne i `systemd-logind`.
-- Instalator Windows nie jest podpisany komercyjnym certyfikatem, dlatego SmartScreen może pokazać ostrzeżenie przy pierwszym uruchomieniu.
-
-## Układ repozytorium
+Lokalizacje danych:
 
 ```text
-installers/                 Gotowe instalatory Windows i Linux
-src/app/                    Wspólny agent Python, panel, licznik i baza danych
-src/windows-host/           Natywna usługa i host licznika Windows
-src/windows-installer/      Kod natywnego instalatora Windows
-packaging/linux/deb-root/   Metadane i integracja pakietu Debian
-scripts/                    Skrypty testowania i budowania
-tests/                      Testy automatyczne
-docs/                       Instrukcje, diagnostyka, aktualizacja i budowanie
+Windows: C:\ProgramData\FamilyTimeGuard
+Linux:   /var/lib/family-time-guard
 ```
 
-## Testy
+## Testy i budowanie
 
-Linux lub macOS:
+Testy na Linux lub macOS:
 
 ```bash
 ./scripts/test.sh
 ```
 
-Windows PowerShell:
+Testy w Windows PowerShell:
 
 ```powershell
 ./scripts/test.ps1
 ```
 
-Repozytorium zawiera również workflow GitHub Actions, który uruchamia testy i sprawdza budowanie obu pakietów.
+Instrukcja budowania znajduje się w [`docs/BUILDING_PL.md`](docs/BUILDING_PL.md). GitHub Actions również uruchamia testy i sprawdza budowanie obu instalatorów.
 
-## Budowanie ze źródeł
+## Ważne ograniczenia
 
-Zobacz:
-
-- [Budowanie ze źródeł](docs/BUILDING_PL.md)
-- [Building from source](docs/BUILDING.md)
-
-## Bezpieczeństwo
-
-Przed zgłoszeniem podatności przeczytaj [SECURITY.md](SECURITY.md). Nie dodawaj publicznie haseł, certyfikatów, prywatnych adresów ani pełnych logów zawierających dane osobowe.
+- Panel działa tylko wtedy, gdy komputer dziecka jest włączony i połączony z siecią.
+- Zdjęcie blokady Family Time Guard nie omija normalnego ekranu logowania Windows lub Linux.
+- W Linux wykrywanie blokady zależy od prawidłowego raportowania sesji przez środowisko graficzne i `systemd-logind`.
+- Instalator Windows nie jest podpisany komercyjnym certyfikatem, dlatego Microsoft Defender SmartScreen może pokazać ostrzeżenie przy pierwszym uruchomieniu.
 
 ## Licencja
 
-Kod źródłowy Family Time Guard jest dostępny na licencji [MIT](LICENSE). Informacje o używanych składnikach znajdują się w [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Family Time Guard jest udostępniany na [licencji MIT](LICENSE). Informacje o składnikach zewnętrznych znajdują się w [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

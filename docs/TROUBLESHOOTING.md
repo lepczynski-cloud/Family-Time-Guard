@@ -13,6 +13,12 @@ https://127.0.0.1:8443/login
 4. Run the installer as administrator and choose `Sprawdź działanie`, which means Check operation.
 5. If the problem remains, use Install / Update to repair the files, service, and certificate.
 
+## Windows 1.3.0 update leaves the service stopped
+
+Version 1.3.0 contained a Windows service-host startup defect. Typical symptoms are a `STOPPED` service, a refused connection on port 8443, and no `service.log` file.
+
+Run `FamilyTimeGuard_Setup_v1.3.1.exe` as administrator and choose `Zainstaluj / Aktualizuj`. Do not uninstall the existing version first. The repair preserves the configuration, limits, and history, replaces the service host, verifies its Windows callback before registration, and starts the service again.
+
 ## The dashboard works locally but not from a phone
 
 1. Check the child's computer IPv4 address.
@@ -33,7 +39,7 @@ Configure a DHCP reservation in the router for the child's computer. Do not assi
 
 ## `Forbidden origin`
 
-Update to version 1.3. Older builds could reject a valid login. Open the dashboard directly at its proper address and do not submit the form from a saved local copy of the page.
+Update to version 1.3.1. Older builds could reject a valid login. Open the dashboard directly at its proper address and do not submit the form from a saved local copy of the page.
 
 ## The timer does not appear after Windows sign-in
 
@@ -51,7 +57,7 @@ A missing optional error file does not itself indicate a failure. Such a file ma
 
 ## The application sometimes freezes
 
-Version 1.3 uses a Windows service configured for automatic restart. Update older installations to 1.3 and restart the computer.
+Version 1.3.1 uses a Windows service configured for automatic restart. Update older installations to 1.3.1 and restart the computer.
 
 If the issue remains:
 

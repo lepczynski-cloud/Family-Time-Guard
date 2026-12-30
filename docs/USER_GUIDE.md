@@ -26,7 +26,7 @@ The child account should not have administrator permissions. A Windows administr
 
 ### New installation
 
-1. Download `installers/FamilyTimeGuard_Setup_v1.3.exe`.
+1. Download `installers/FamilyTimeGuard_Setup_v1.3.1.exe`.
 2. Run it as administrator.
 3. Enter the exact Windows username of the child account.
 4. Set the dashboard administrator username.
@@ -56,7 +56,7 @@ C:\ProgramData\FamilyTimeGuard
 
 Do not uninstall the older version first.
 
-1. Run `FamilyTimeGuard_Setup_v1.3.exe` as administrator.
+1. Run `FamilyTimeGuard_Setup_v1.3.1.exe` as administrator.
 2. Verify that the previous configuration was detected.
 3. Check the child username and administrator username.
 4. Leave both new-password fields empty to keep the current dashboard password.
@@ -88,7 +88,7 @@ It is not intended for Fedora, openSUSE, Arch, or systems without `.deb` package
 
 ### Graphical installation
 
-1. Copy `installers/family-time-guard_1.3.0_all.deb` to the child's computer.
+1. Copy `installers/family-time-guard_1.3.1_all.deb` to the child's computer.
 2. Double-click the package.
 3. Open it in the software manager.
 4. Choose Install.

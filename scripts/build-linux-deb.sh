@@ -17,6 +17,8 @@ mkdir -p "$STAGE" "$DIST"
 cp -a "$ROOT/packaging/linux/deb-root/." "$STAGE/"
 mkdir -p "$STAGE/usr/lib/family-time-guard"
 cp -a "$ROOT/src/app/." "$STAGE/usr/lib/family-time-guard/"
+find "$STAGE/usr/lib/family-time-guard" -type d -name '__pycache__' -prune -exec rm -rf {} +
+find "$STAGE/usr/lib/family-time-guard" -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
 
 # Normalize directory permissions. Some extracted archives or shared filesystems
 # preserve a setgid bit that dpkg-deb rejects for DEBIAN.
